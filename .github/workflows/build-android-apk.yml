@@ -23,6 +23,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
@@ -32,12 +37,9 @@ jobs:
       - name: Sync web build into Android app
         run: npx cap sync android
 
-      - name: Make gradlew executable
-        run: chmod +x android/gradlew
-
       - name: Build Debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload Perklyn APK artifact
         uses: actions/upload-artifact@v4
